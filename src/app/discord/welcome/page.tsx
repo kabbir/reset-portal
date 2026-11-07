@@ -28,7 +28,7 @@ function DiscordWelcomeContent() {
   useEffect(() => {
     if (!sessionId) {
       setStatus("unauthorized");
-      setErrorMessage("No checkout session found. Access to this private community requires a verified $29 membership.");
+      setErrorMessage("No checkout session found. Access to 1-on-1 coaching and the private Discord requires a verified $199 one-time payment.");
       return;
     }
 
@@ -85,7 +85,7 @@ function DiscordWelcomeContent() {
               VERIFYING MEMBERSHIP WITH STRIPE...
             </h2>
             <p className="font-riviera text-xs text-white/50 font-light max-w-md mx-auto">
-              Confirming your $29 transaction and generating your encrypted single-use Discord access link.
+              Confirming your $199 transaction and generating your encrypted single-use Discord access link.
             </p>
           </div>
         )}
@@ -100,10 +100,10 @@ function DiscordWelcomeContent() {
               ACCESS RESTRICTED
             </span>
             <h1 className="font-riviera text-2xl sm:text-4xl font-light uppercase tracking-[0.16em] text-white">
-              VERIFIED MEMBERSHIP REQUIRED
+              VERIFIED ENROLLMENT REQUIRED
             </h1>
             <p className="font-riviera text-xs sm:text-sm text-white/60 font-light leading-relaxed max-w-md mx-auto">
-              The OurLife.Reset Creator Discord is an exclusive private community. Access is granted exclusively upon verified completion of the $29 membership checkout.
+              The OurLife.Reset 1-on-1 Coaching & Creator Discord is a private community. Access is granted exclusively upon verified completion of the $199 one-time checkout.
             </p>
             <div className="pt-4">
               <Link
@@ -111,7 +111,7 @@ function DiscordWelcomeContent() {
                 className="rr-btn inline-flex items-center justify-center gap-2 px-8 py-4 text-xs font-medium tracking-[0.25em] uppercase border border-white bg-white text-black hover:bg-transparent hover:text-white transition-all rounded-none"
               >
                 <DiscordLogo className="w-4 h-4" />
-                <span>Join Creator Discord — $29</span>
+                <span>Claim 1-on-1 Coaching — $199</span>
               </Link>
             </div>
           </div>
@@ -157,7 +157,7 @@ function DiscordWelcomeContent() {
               <div className="inline-flex items-center justify-center gap-2 mb-4 text-emerald-400 border border-emerald-500/30 px-3.5 py-1 bg-emerald-950/20 rounded-none">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span className="font-riviera text-[10px] uppercase tracking-[0.25em] font-medium">
-                  Verified Payment Confirmed · $29/mo
+                  Verified Payment Confirmed · $199 One-Time
                 </span>
               </div>
 

@@ -131,8 +131,8 @@ export default function DiscordLandingPage() {
       a: "You get an instant single-use invite link to enter the private server. Inside, you get immediate access to all step-by-step breakdowns, our quote and template vault, and the review channels where you can drop your page and talk directly with me and the community."
     },
     {
-      q: "Can I cancel my membership whenever I want?",
-      a: "Yes. There are no lock-ins or long contracts. You can cancel anytime with one click through your billing portal."
+      q: "Is the $199 a recurring subscription or a one-time fee?",
+      a: "It is a strict one-time payment of $199. There are no recurring monthly fees or hidden charges—you pay once for personal 1-on-1 coaching and access to our private Discord."
     }
   ];
 
@@ -149,7 +149,7 @@ export default function DiscordLandingPage() {
         <div className="inline-flex items-center justify-center gap-2 mb-6 text-white/60">
           <DiscordLogo className="w-4 h-4 opacity-80" />
           <span className="font-riviera text-[11px] uppercase tracking-[0.3em] font-medium text-white/60">
-            PRIVATE CREATOR DISCORD · DIRECT MENTORSHIP
+            PRIVATE CREATOR DISCORD · PERSONAL 1-ON-1 COACHING
           </span>
         </div>
 
@@ -163,7 +163,7 @@ export default function DiscordLandingPage() {
 
         {/* Subhead - Clean, Grounded, Real */}
         <p className="font-riviera text-sm sm:text-base text-white/65 max-w-2xl mx-auto font-light leading-relaxed tracking-wide mb-12">
-          Anyone can find free tutorials and online tools—yet most people still quit after three weeks because a tool can&apos;t tell you what you&apos;re doing wrong. Inside our private Discord, I personally help you build your page, fix your content, and turn your views into real income from start to finish.
+          Anyone can find free tutorials and online tools—yet most people still quit after three weeks because a tool can&apos;t tell you what you&apos;re doing wrong. Inside our private Discord, I work with you 1-on-1 to build your page, fix your content, and turn your views into real income from start to finish.
         </p>
 
         {/* Action Buttons */}
@@ -173,7 +173,7 @@ export default function DiscordLandingPage() {
             className="rr-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-10 py-4 text-xs font-medium tracking-[0.25em] uppercase border border-white bg-white text-black hover:bg-transparent hover:text-white transition-all duration-400"
           >
             <DiscordLogo className="w-4 h-4" />
-            <span>Claim Discord Access — $29</span>
+            <span>1-on-1 Coaching & Discord — $199</span>
           </a>
 
           <a
@@ -330,18 +330,18 @@ export default function DiscordLandingPage() {
       </section>
 
       {/* =========================================================================
-         4. ENROLLMENT ($29 PRICING) — SEAMLESS OPEN FORM (NO OUTER BOX FRAME)
+         4. ENROLLMENT ($199 ONE-TIME PRICING) — SEAMLESS OPEN FORM
          ========================================================================= */}
       <section id="enroll" className="relative py-20 sm:py-28 px-4 sm:px-8 max-w-2xl mx-auto">
         <div className="text-center mb-12">
           <span className="font-riviera text-[11px] uppercase tracking-[0.35em] text-white/40 block mb-3 font-medium">
-            INSTANT MEMBERSHIP
+            PERSONAL 1-ON-1 COACHING
           </span>
           <h2 className="font-riviera text-2xl sm:text-4xl font-light uppercase tracking-[0.18em] text-white mb-3">
-            CLAIM DISCORD ACCESS
+            CLAIM 1-ON-1 COACHING & DISCORD ACCESS
           </h2>
           <p className="font-riviera text-xs sm:text-sm text-white/55 max-w-xl mx-auto font-light leading-relaxed tracking-wide">
-            Direct access to me, live weekly account reviews, our private viral quote vault, and simple batch creation templates.
+            Personal 1-on-1 coaching with me inside our private Discord, direct feedback on your page, our viral quote vault, and step-by-step batch creation workflows.
           </p>
         </div>
 
@@ -350,15 +350,15 @@ export default function DiscordLandingPage() {
           <div className="flex items-baseline justify-between mb-10">
             <div>
               <span className="font-riviera text-[10px] uppercase tracking-[0.3em] text-white/40 block mb-1 font-medium">
-                MONTHLY MEMBERSHIP
+                PERSONAL 1-ON-1 COACHING
               </span>
               <div className="font-riviera text-3xl sm:text-4xl font-light text-white">
-                $29 <span className="text-xs uppercase tracking-[0.2em] text-white/40">/ month</span>
+                $199 <span className="text-xs uppercase tracking-[0.2em] text-white/40">one-time fee</span>
               </div>
             </div>
             <div className="text-right">
               <span className="font-riviera text-[11px] uppercase tracking-[0.2em] text-white/60 block font-light">
-                Cancel Anytime
+                No Monthly Fees
               </span>
               <div className="flex items-center gap-1.5 justify-end mt-1 text-[10px] text-white/40">
                 <StripeLogo className="h-2.5 w-auto opacity-70" />
@@ -454,13 +454,13 @@ export default function DiscordLandingPage() {
             >
               <DiscordLogo className="w-3.5 h-3.5" />
               <span>
-                {submitting ? "Redirecting to Checkout..." : "Claim Discord Access — $29/mo"}
+                {submitting ? "Redirecting to Checkout..." : "Claim 1-on-1 Coaching — $199 (One-Time)"}
               </span>
             </button>
 
             <div className="flex items-center justify-center gap-2 pt-2 text-[10px] uppercase tracking-[0.2em] text-white/40">
               <StripeLogo className="h-2.5 w-auto opacity-70" />
-              <span>Secured by Stripe · Instant Access · Cancel Anytime</span>
+              <span>Secured by Stripe · One-Time Payment · Instant Access</span>
             </div>
           </form>
         </div>
@@ -523,7 +523,7 @@ export default function DiscordLandingPage() {
               <span>@ourlife.reset</span>
             </a>
             <Link href="/" className="hover:text-white transition-colors">
-              The Self-Mastery Guide ($19)
+              The Self-Mastery Guide (Free)
             </Link>
             <Link href="/refund-policy" className="hover:text-white transition-colors">
               Refund Policy

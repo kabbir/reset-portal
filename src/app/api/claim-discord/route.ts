@@ -100,20 +100,17 @@ export async function POST(request: NextRequest) {
       try {
         const origin = request.headers.get("origin") || "https://ourlife.reset";
         const session = await stripe.checkout.sessions.create({
-          mode: "subscription",
+          mode: "payment",
           customer_email: newClaim.email,
           line_items: [
             {
               price_data: {
                 currency: "usd",
                 product_data: {
-                  name: "OurLife.Reset — Creator Discord Membership",
-                  description: "Weekly live reviews, viral quote vault, automated batch workflows, and private Discord community access."
+                  name: "OurLife.Reset — Personal 1-on-1 Coaching & Discord Access",
+                  description: "One-time fee for personal 1-on-1 creator coaching, live account reviews, viral quote vault, and private Discord access."
                 },
-                unit_amount: 2900,
-                recurring: {
-                  interval: "month"
-                }
+                unit_amount: 19900
               },
               quantity: 1
             }
@@ -133,11 +130,11 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // If no $29 link is configured yet and dynamic creation cannot proceed:
+    // If no $199 link is configured yet and dynamic creation cannot proceed:
     return NextResponse.json(
       {
         error:
-          "The $29 Creator Discord checkout link is currently being connected in Stripe. Please DM @ourlife.reset on Instagram or check back shortly."
+          "The $199 1-on-1 Coaching checkout link is currently being connected in Stripe. Please DM @ourlife.reset on Instagram or check back shortly."
       },
       { status: 400 }
     );

@@ -118,7 +118,7 @@ export default function GuideLandingPage() {
     },
     {
       q: "WHAT FORMAT DOES THE GUIDE COME IN?",
-      a: "The Guide is a clean 112-page PDF. It looks sharp and reads easily on your iPad, iPhone, Android, Kindle, Mac, or PC. You can also print it out if you prefer reading and writing on paper. You receive an immediate download link right after checkout."
+      a: "The Guide is a clean 112-page PDF. It looks sharp and reads easily on your iPad, iPhone, Android, Kindle, Mac, or PC. You can also print it out if you prefer reading and writing on paper. You can download the full PDF for free right on this page."
     }
   ];
 
@@ -165,14 +165,15 @@ export default function GuideLandingPage() {
             A complete set of learnings combining the best books and famous lessons from the greatest thinkers and authors in history—all in one 112-page guide. Built to make you look deep within, find the faults within yourself, and see the exact areas of your life you need to change.
           </p>
 
-          {/* Action Buttons: Primary Stripe Checkout + Learn More Subpage */}
+          {/* Action Buttons: Free Direct Download + Learn More Subpage */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
             <a
-              href={STRIPE_CHECKOUT_URL}
+              href="/api/download"
+              download="The_Self_Mastery_Guide_OurlifeReset.pdf"
               className="rr-btn flex-1 inline-flex items-center justify-center gap-2.5 py-4 px-8 text-xs font-medium border border-[#121814] bg-[#121814] text-white hover:bg-transparent hover:text-[#121814] transition-all rounded-none"
             >
-              <StripeLogo className="h-3.5 w-auto opacity-80" />
-              <span>Get The Guide — $19</span>
+              <FileText className="w-3.5 h-3.5 opacity-80" />
+              <span>Download The Guide — Free</span>
             </a>
 
             <Link
@@ -310,30 +311,28 @@ export default function GuideLandingPage() {
          ========================================================================= */}
       <section className="relative py-20 sm:py-28 px-4 sm:px-8 text-center max-w-3xl mx-auto">
         <span className="text-[10px] uppercase tracking-[0.35em] text-black/40 block mb-3 font-medium">
-          Instant Digital Download
+          100% Free Digital Edition
         </span>
         <h2 className="text-2xl sm:text-4xl md:text-5xl font-light tracking-[0.16em] uppercase mb-4 leading-tight text-[#121814]">
           Look Within. Change Your Life.
         </h2>
         <p className="text-xs sm:text-sm text-black/65 font-light mb-10 max-w-xl mx-auto tracking-[0.02em] leading-relaxed">
-          112 pages combining the greatest books and life lessons ever written with honest daily reflection prompts. Delivered straight to your inbox the second you complete checkout.
+          112 pages combining the greatest books and life lessons ever written with honest daily reflection prompts. Download the complete PDF immediately for free.
         </p>
 
         <a
-          href={STRIPE_CHECKOUT_URL}
+          href="/api/download"
+          download="The_Self_Mastery_Guide_OurlifeReset.pdf"
           className="rr-btn inline-flex items-center justify-center gap-3 px-10 py-4 text-xs font-medium border border-[#121814] bg-[#121814] text-white hover:bg-transparent hover:text-[#121814] transition-all rounded-none"
         >
-          <StripeLogo className="h-3.5 w-auto opacity-80" />
-          <span>Get The Guide — $19</span>
+          <FileText className="w-3.5 h-3.5 opacity-80" />
+          <span>Download The Guide — Free</span>
         </a>
 
         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-[10px] text-black/45 uppercase tracking-[0.25em] font-light mt-10">
-          <div className="flex items-center gap-1.5">
-            <StripeLogo className="h-3 w-auto opacity-60" />
-            <span>Secured by Stripe</span>
-          </div>
+          <span>100% Free</span>
           <span>·</span>
-          <span>Immediate Digital Delivery</span>
+          <span>Immediate Digital Access</span>
           <span>·</span>
           <span>Instant PDF Download</span>
         </div>

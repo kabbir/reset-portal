@@ -79,11 +79,11 @@ export default function Navbar({ activePage }: NavbarProps) {
         <div className="flex items-center gap-4">
           {activePage === "guide" ? (
             <a
-              href={STRIPE_CHECKOUT_URL}
+              href="/api/download"
+              download="The_Self_Mastery_Guide_OurlifeReset.pdf"
               className="rr-btn hidden sm:inline-flex items-center gap-2.5 px-6 py-2.5 text-xs font-medium border border-[#121814] text-[#121814] hover:bg-[#121814] hover:text-white"
             >
-              <StripeLogo className="h-3 w-auto opacity-70" />
-              <span>Get The Guide — $19</span>
+              <span>Download Free Guide</span>
             </a>
           ) : (
             <a
@@ -91,7 +91,7 @@ export default function Navbar({ activePage }: NavbarProps) {
               className="rr-btn hidden sm:inline-flex items-center gap-2.5 px-6 py-2.5 text-xs font-medium border border-white text-white hover:bg-white hover:text-black"
             >
               <DiscordLogo className="w-3.5 h-3.5" />
-              <span>Join Discord — $29</span>
+              <span>1-on-1 Coaching — $199</span>
             </a>
           )}
 
@@ -144,7 +144,8 @@ export default function Navbar({ activePage }: NavbarProps) {
 
           <div className="pt-2">
             <a
-              href={activePage === "guide" ? STRIPE_CHECKOUT_URL : "#enroll"}
+              href={activePage === "guide" ? "/api/download" : "#enroll"}
+              download={activePage === "guide" ? "The_Self_Mastery_Guide_OurlifeReset.pdf" : undefined}
               className={`rr-btn flex items-center justify-center gap-2 w-full py-3 text-center text-xs font-medium border ${
                 activePage === "discord"
                   ? "border-white text-white hover:bg-white hover:text-black"
@@ -152,14 +153,11 @@ export default function Navbar({ activePage }: NavbarProps) {
               }`}
             >
               {activePage === "guide" ? (
-                <>
-                  <StripeLogo className="h-3 w-auto opacity-70" />
-                  <span>Get The Guide — $19</span>
-                </>
+                <span>Download Free Guide</span>
               ) : (
                 <>
                   <DiscordLogo className="w-3.5 h-3.5" />
-                  <span>Join Discord — $29</span>
+                  <span>1-on-1 Coaching — $199</span>
                 </>
               )}
             </a>

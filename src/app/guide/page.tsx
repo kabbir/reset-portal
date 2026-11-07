@@ -27,7 +27,7 @@ export default function GuideDetailPage() {
     },
     {
       q: "WHAT FORMAT DOES THE GUIDE COME IN?",
-      a: "The Guide is a clean 112-page digital PDF. It is formatted to look sharp and read easily on your iPad, iPhone, Android, Kindle, Mac, or PC. You can also print it out if you prefer writing with pen and paper. You get an immediate download link right after checkout."
+      a: "The Guide is a clean 112-page digital PDF. It is formatted to look sharp and read easily on your iPad, iPhone, Android, Kindle, Mac, or PC. You can also print it out if you prefer writing with pen and paper. You can download the full PDF for free right on this page."
     }
   ];
 
@@ -97,15 +97,16 @@ export default function GuideDetailPage() {
         {/* Action Button & Instant Delivery Note */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pt-2">
           <a
-            href={STRIPE_CHECKOUT_URL}
+            href="/api/download"
+            download="The_Self_Mastery_Guide_OurlifeReset.pdf"
             className="rr-btn inline-flex items-center justify-center gap-2.5 px-9 py-4 text-xs font-medium border border-[#121814] bg-[#121814] text-white hover:bg-transparent hover:text-[#121814] transition-all rounded-none"
           >
-            <StripeLogo className="h-3.5 w-auto opacity-80" />
-            <span>Get The Guide — $19</span>
+            <FileText className="w-3.5 h-3.5 opacity-80" />
+            <span>Download The Guide — Free</span>
           </a>
 
           <div className="flex items-center gap-3 text-[11px] text-black/50 uppercase tracking-[0.2em] font-light">
-            <span>Instant PDF Download</span>
+            <span>100% Free PDF Download</span>
             <span>·</span>
             <span>All Devices</span>
           </div>
@@ -221,7 +222,7 @@ export default function GuideDetailPage() {
             Read On Any Device You Own
           </h2>
           <p className="text-xs sm:text-sm text-black/65 font-light leading-relaxed">
-            Instant digital access delivered immediately after checkout. High-resolution PDF with clean typography, optimized for GoodNotes, Notability, Apple Books, Kindle, or paper printing.
+            Free instant digital download. High-resolution PDF with clean typography, optimized for GoodNotes, Notability, Apple Books, Kindle, or paper printing.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-[11px] text-black/70 uppercase tracking-[0.2em] font-medium pt-4">
@@ -241,11 +242,12 @@ export default function GuideDetailPage() {
 
           <div className="pt-6">
             <a
-              href={STRIPE_CHECKOUT_URL}
+              href="/api/download"
+              download="The_Self_Mastery_Guide_OurlifeReset.pdf"
               className="rr-btn inline-flex items-center justify-center gap-3 px-10 py-4 text-xs font-medium border border-[#121814] bg-[#121814] text-white hover:bg-transparent hover:text-[#121814] transition-all rounded-none"
             >
-              <StripeLogo className="h-3.5 w-auto opacity-80" />
-              <span>Get The Guide — $19</span>
+              <FileText className="w-3.5 h-3.5 opacity-80" />
+              <span>Download The Guide — Free</span>
             </a>
           </div>
         </div>

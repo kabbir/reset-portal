@@ -75,17 +75,23 @@ export async function POST(request: NextRequest) {
     }
 
     // Determine checkout URL
-    // Priority 1: Direct Payment Link configured in env for the $29 Discord
+    // Priority 1: Direct Payment Link configured in env for the $199 1-on-1 Coaching
     const rawDirectLink =
+      process.env.STRIPE_COACHING_199_CHECKOUT_URL ||
       process.env.STRIPE_DISCORD_PAYMENT_LINK ||
       process.env.STRIPE_DISCORD_CHECKOUT_URL ||
       process.env.NEXT_PUBLIC_STRIPE_DISCORD_CHECKOUT_URL;
 
     const directLink = rawDirectLink ? rawDirectLink.trim() : "";
-    const GUIDE_LINK_ID = "dRmdR9eZZ9Qf1FkgpY6AM00";
+    const OLD_GUIDE_19_LINK_ID = "dRmdR9eZZ9Qf1FkgpY6AM00";
+    const OLD_DISCORD_29_LINK_ID = "dRm3cv3hhbYn4Rw5Lk6AM01";
 
-    // Only use direct link if it is NOT the $19 guide link
-    if (directLink && !directLink.includes(GUIDE_LINK_ID)) {
+    // Block both the old $19 Guide link AND the old $29/mo Discord link so it never charges $29
+    if (
+      directLink &&
+      !directLink.includes(OLD_GUIDE_19_LINK_ID) &&
+      !directLink.includes(OLD_DISCORD_29_LINK_ID)
+    ) {
       const separator = directLink.includes("?") ? "&" : "?";
       const prefilledUrl = `${directLink}${separator}prefilled_email=${encodeURIComponent(newClaim.email)}`;
       return NextResponse.json({

@@ -8,7 +8,6 @@ import {
   Sprout,
   BookOpen,
   Compass,
-  Users,
   MessageCircle,
   Mail,
   ArrowUpRight
@@ -29,24 +28,6 @@ interface HubLinkItem {
 export default function PersonalHubPage() {
   const hubLinks: HubLinkItem[] = [
     {
-      label: "help children & families in palestine (pcrf)",
-      sublabel: "urgent medical & humanitarian relief",
-      href: "https://www.pcrf.net/",
-      external: true,
-      badgeBg: "bg-[#dcefe3]",
-      badgeText: "text-[#255c3b]",
-      icon: <Heart className="w-4 h-4" />
-    },
-    {
-      label: "protect farmers in the west bank",
-      sublabel: "community support & land preservation",
-      href: "https://chuffed.org/project/protect-farmers-in-the-west-bank",
-      external: true,
-      badgeBg: "bg-[#f5e3d3]",
-      badgeText: "text-[#8c4a19]",
-      icon: <Sprout className="w-4 h-4" />
-    },
-    {
       label: "MY 112-PAGE GUIDE: 47 greatest books & life lessons combined (it's free!)",
       sublabel: "instant pdf download · read 1 page, write 1 page",
       href: "/api/download",
@@ -64,12 +45,22 @@ export default function PersonalHubPage() {
       icon: <Compass className="w-4 h-4" />
     },
     {
-      label: "1-on-1 creator coaching + private discord ($199 one-time)",
-      sublabel: "stop figuring it out alone — build & monetize your page with me",
-      href: "/discord",
-      badgeBg: "bg-[#eae2f6]",
-      badgeText: "text-[#4e2d82]",
-      icon: <Users className="w-4 h-4" />
+      label: "help children & families in palestine (pcrf)",
+      sublabel: "urgent medical & humanitarian relief",
+      href: "https://www.pcrf.net/",
+      external: true,
+      badgeBg: "bg-[#dcefe3]",
+      badgeText: "text-[#255c3b]",
+      icon: <Heart className="w-4 h-4" />
+    },
+    {
+      label: "protect farmers in the west bank",
+      sublabel: "community support & land preservation",
+      href: "https://chuffed.org/project/protect-farmers-in-the-west-bank",
+      external: true,
+      badgeBg: "bg-[#f5e3d3]",
+      badgeText: "text-[#8c4a19]",
+      icon: <Sprout className="w-4 h-4" />
     },
     {
       label: "talk to me directly on instagram",

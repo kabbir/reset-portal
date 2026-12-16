@@ -316,9 +316,6 @@ export default function GuideDetailPage() {
             <Link href="/" className="hover:text-black transition-colors">
               The Guide
             </Link>
-            <Link href="/discord" className="hover:text-black transition-colors">
-              Creator Discord
-            </Link>
             <Link href="/refund-policy" className="hover:text-black transition-colors">
               Refund Policy
             </Link>

@@ -4,26 +4,17 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { DiscordLogo, StripeLogo } from "@/components/BrandLogos";
 
 interface NavbarProps {
-  activePage: "guide" | "discord";
+  activePage?: "guide";
 }
 
-const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/dRmdR9eZZ9Qf1FkgpY6AM00";
-
-export default function Navbar({ activePage }: NavbarProps) {
+export default function Navbar({ activePage = "guide" }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-md transition-colors duration-500 ${
-          activePage === "discord"
-            ? "bg-[#0a0a0a]/90 text-white"
-            : "bg-[#fbfaf6]/90 text-[#121814]"
-        }`}
-      >
+      <header className="fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-md transition-colors duration-500 bg-[#fbfaf6]/90 text-[#121814]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
         {/* Brand / Logo */}
         <Link href="/" className="flex items-center gap-3.5 shrink-0 group">
@@ -39,17 +30,13 @@ export default function Navbar({ activePage }: NavbarProps) {
             <span className="font-riviera text-xs sm:text-sm uppercase tracking-[0.28em] font-medium leading-tight">
               OurLife.Reset
             </span>
-            <span
-              className={`text-[10px] uppercase tracking-[0.2em] font-light mt-0.5 ${
-                activePage === "discord" ? "text-white/50" : "text-black/50"
-              }`}
-            >
-              {activePage === "guide" ? "Daily Mindset Guide" : "Creator Discord"}
+            <span className="text-[10px] uppercase tracking-[0.2em] font-light mt-0.5 text-black/50">
+              Daily Mindset Guide
             </span>
           </div>
         </Link>
 
-        {/* Desktop Navigation Switcher - Minimalist Editorial (Only 2 Main Pages) */}
+        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-7">
           <Link
             href="/"
@@ -61,39 +48,17 @@ export default function Navbar({ activePage }: NavbarProps) {
           >
             The Guide
           </Link>
-          <span className={`text-xs ${activePage === "discord" ? "text-white/20" : "text-black/20"}`}>/</span>
-          <Link
-            href="/discord"
-            className={`font-riviera text-xs uppercase tracking-[0.25em] transition-all duration-300 py-1 border-b flex items-center gap-2 ${
-              activePage === "discord"
-                ? "border-current opacity-100 font-medium"
-                : "border-transparent opacity-50 hover:opacity-100 font-light"
-            }`}
-          >
-            <DiscordLogo className="w-3.5 h-3.5 opacity-80" />
-            <span>Creator Discord</span>
-          </Link>
         </nav>
 
         {/* Action Button & Mobile Menu Toggle */}
         <div className="flex items-center gap-4">
-          {activePage === "guide" ? (
-            <a
-              href="/api/download"
-              download="The_Self_Mastery_Guide_OurlifeReset.pdf"
-              className="rr-btn hidden sm:inline-flex items-center gap-2.5 px-6 py-2.5 text-xs font-medium border border-[#121814] text-[#121814] hover:bg-[#121814] hover:text-white"
-            >
-              <span>Download Free Guide</span>
-            </a>
-          ) : (
-            <a
-              href="#enroll"
-              className="rr-btn hidden sm:inline-flex items-center gap-2.5 px-6 py-2.5 text-xs font-medium border border-white text-white hover:bg-white hover:text-black"
-            >
-              <DiscordLogo className="w-3.5 h-3.5" />
-              <span>1-on-1 Coaching — $199</span>
-            </a>
-          )}
+          <a
+            href="/api/download"
+            download="The_Self_Mastery_Guide_OurlifeReset.pdf"
+            className="rr-btn hidden sm:inline-flex items-center gap-2.5 px-6 py-2.5 text-xs font-medium border border-[#121814] text-[#121814] hover:bg-[#121814] hover:text-white"
+          >
+            <span>Download Free Guide</span>
+          </a>
 
           {/* Mobile Menu Button */}
           <button
@@ -106,60 +71,28 @@ export default function Navbar({ activePage }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Drawer (Only The Guide and Creator Discord) */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div
-          className={`md:hidden border-t px-6 py-6 space-y-4 ${
-            activePage === "discord"
-              ? "bg-[#0b0b0b] border-white/15 text-white"
-              : "bg-[#fbfaf6] border-black/15 text-[#121814]"
-          }`}
-        >
+        <div className="md:hidden border-t px-6 py-6 space-y-4 bg-[#fbfaf6] border-black/15 text-[#121814]">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
             className={`block font-riviera text-xs uppercase tracking-[0.25em] py-2 border-b ${
               activePage === "guide"
                 ? "border-current opacity-100 font-medium"
-                : activePage === "discord"
-                ? "border-white/10 opacity-60"
                 : "border-black/10 opacity-60"
             }`}
           >
             The Guide
           </Link>
 
-          <Link
-            href="/discord"
-            onClick={() => setMobileMenuOpen(false)}
-            className={`flex items-center gap-2 font-riviera text-xs uppercase tracking-[0.25em] py-2 border-b ${
-              activePage === "discord"
-                ? "border-current opacity-100 font-medium"
-                : "border-black/10 opacity-60 hover:opacity-100 font-light"
-            }`}
-          >
-            <DiscordLogo className="w-3.5 h-3.5 opacity-80" />
-            <span>Creator Discord</span>
-          </Link>
-
           <div className="pt-2">
             <a
-              href={activePage === "guide" ? "/api/download" : "#enroll"}
-              download={activePage === "guide" ? "The_Self_Mastery_Guide_OurlifeReset.pdf" : undefined}
-              className={`rr-btn flex items-center justify-center gap-2 w-full py-3 text-center text-xs font-medium border ${
-                activePage === "discord"
-                  ? "border-white text-white hover:bg-white hover:text-black"
-                  : "border-[#121814] text-[#121814] hover:bg-[#121814] hover:text-white"
-              }`}
+              href="/api/download"
+              download="The_Self_Mastery_Guide_OurlifeReset.pdf"
+              className="rr-btn flex items-center justify-center gap-2 w-full py-3 text-center text-xs font-medium border border-[#121814] text-[#121814] hover:bg-[#121814] hover:text-white"
             >
-              {activePage === "guide" ? (
-                <span>Download Free Guide</span>
-              ) : (
-                <>
-                  <DiscordLogo className="w-3.5 h-3.5" />
-                  <span>1-on-1 Coaching — $199</span>
-                </>
-              )}
+              <span>Download Free Guide</span>
             </a>
           </div>
         </div>

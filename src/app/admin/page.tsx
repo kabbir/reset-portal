@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   Users,
   MessageSquare,
-  CheckCircle,
   Clock,
   Mail,
   Copy,
@@ -138,8 +137,8 @@ export default function AdminPage() {
           </p>
         </div>
 
-        {/* Metric Grid: 2 columns on mobile, 4 on desktop */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        {/* Metric Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
           <div className="p-4 rounded-xl bg-[#17271d] border border-[#294232]">
             <div className="flex items-center justify-between text-xs text-[#9eb6a6] mb-1">
               <span>Applications</span>
@@ -165,15 +164,6 @@ export default function AdminPage() {
             </div>
             <div className="text-2xl font-bold text-white">5.0 / 5.0</div>
             <div className="text-[11px] text-[#9eb6a6] mt-0.5">Early Access Feedback</div>
-          </div>
-
-          <div className="p-4 rounded-xl bg-[#17271d] border border-[#294232]">
-            <div className="flex items-center justify-between text-xs text-[#9eb6a6] mb-1">
-              <span>Discord Link</span>
-              <CheckCircle className="w-4 h-4 text-emerald-400" />
-            </div>
-            <div className="text-sm font-semibold text-white truncate mt-1.5">Direct Invite Ready</div>
-            <div className="text-[11px] text-[#7eab8c] mt-0.5">Manual Review Required</div>
           </div>
         </div>
 

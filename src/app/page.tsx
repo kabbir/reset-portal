@@ -363,9 +363,6 @@ export default function GuideLandingPage() {
               <InstagramLogo className="w-3.5 h-3.5 opacity-70" />
               <span>@ourlife.reset</span>
             </a>
-            <Link href="/discord" className="hover:text-black transition-colors">
-              Creator Discord
-            </Link>
             <Link href="/refund-policy" className="hover:text-black transition-colors">
               Refund Policy
             </Link>

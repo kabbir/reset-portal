@@ -1,7 +1,25 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/discord",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/discord/:path*",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/community",
+        destination: "/",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

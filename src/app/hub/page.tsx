@@ -8,6 +8,7 @@ import {
   Sprout,
   BookOpen,
   Compass,
+  Sparkles,
   MessageCircle,
   Mail,
   ArrowUpRight
@@ -43,6 +44,15 @@ export default function PersonalHubPage() {
       badgeBg: "bg-[#e3eaf4]",
       badgeText: "text-[#284b7a]",
       icon: <Compass className="w-4 h-4" />
+    },
+    {
+      label: "free 2027 purpose guide: what's it all for? (by @danielhursell)",
+      sublabel: "led from within · free 52-page workbook & dec 30 live masterclass",
+      href: "https://purpose.ledfromwithin.io/?src=ourlife-reset",
+      external: true,
+      badgeBg: "bg-[#ebe4f5]",
+      badgeText: "text-[#4c2e78]",
+      icon: <Sparkles className="w-4 h-4" />
     },
     {
       label: "help children & families in palestine (pcrf)",
